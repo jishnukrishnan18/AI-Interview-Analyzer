@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>AI Interview Test</title>
+
+    <link rel="stylesheet"
+    href="css/interview-test.css">
+
+</head>
+
+<body>
+
+<div class="test-layout">
+
+    <!-- LEFT -->
+
+    <div class="test-main">
+
+        <h1>AI Interview Test</h1>
+
+        <p>
+            Answer the interview questions carefully.
+            Only the final question is a written test.
+        </p>
+
+        <!-- CAMERA -->
+
+        <div class="camera-box">
+
+            <video
+                id="video"
+                autoplay
+                muted
+                playsinline>
+            </video>
+
+        </div>
+
+        <!-- QUESTION -->
+
+        <div class="question-box">
+
+            <h2 id="questionTitle">
+                Question
+            </h2>
+
+            <p id="questionText">
+                Click Start Test to begin.
+            </p>
+
+        </div>
+
+        <!-- WRITTEN -->
+
+        <textarea
+            id="writtenAnswer"
+            placeholder="Write your answer here..."
+            style="display:none;">
+        </textarea>
+
+        <!-- BUTTONS -->
+
+        <button
+            class="start-btn"
+            onclick="startTest()"
+            id="startBtn">
+
+            Start Test
+
+        </button>
+
+        <button
+            class="submit-btn"
+            onclick="nextQuestion()"
+            id="nextBtn"
+            style="display:none;">
+
+            Next Question
+
+        </button>
+
+        <button
+            class="submit-btn"
+            onclick="submitInterview()"
+            id="submitBtn"
+            style="display:none;">
+
+            Submit Interview
+
+        </button>
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div class="rules-panel">
+
+        <h2>Interview Rules</h2>
+
+        <ul>
+
+            <li>Total interview time is 15 minutes.</li>
+
+            <li>Keep eye contact with the camera.</li>
+
+            <li>Do not switch browser tabs.</li>
+
+            <li>Speak clearly and confidently.</li>
+
+            <li>Read every question properly.</li>
+
+            <li>Last question is a written English test.</li>
+
+        </ul>
+
+        <div
+            class="timer"
+            id="timer">
+
+            15:00
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- POPUP -->
+
+<div
+    class="popup"
+    id="popup">
+
+    <div class="popup-box">
+
+        <h2>Good Luck!</h2>
+
+        <p>
+            Your interview is starting now.
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+
+let currentQuestion = 0;
+
+let timerStarted = false;
+
+let time = 15 * 60;
+
+let mediaStream = null;
+
+let mediaRecorder = null;
+
+let recordedChunks = [];
+
+/* QUESTIONS */
+
+const interviewQuestions = [
+
+    "Introduce yourself briefly.",
+
+    "Explain your final year project.",
+
+    "What technologies did you use?",
+
+    "Why should we hire you?",
+
+    "What is your biggest strength?",
+
+    "Explain a difficult problem you solved.",
+
+    "What motivates you as a developer?",
+
+    "What is machine learning?",
+
+    "Explain NLP in simple words."
+
+];
+
+/* WRITTEN */
+
+const writtenQuestions = [
+
+    "Write about why communication skills are important in interviews.",
+
+    "Describe your dream job.",
+
+    "Write about teamwork in software development.",
+
+    "Explain the importance of confidence in interviews."
+
+];
+
+/* RANDOMIZER */
+
+function shuffleArray(array) {
+
+    for (
+
+        let i = array.length - 1;
+
+        i > 0;
+
+        i--
+
+    ) {
+
+        const j = Math.floor(
+            Math.random() * (i + 1)
+        );
+
+        [array[i], array[j]] =
+        [array[j], array[i]];
+
+    }
+
+}
+
+shuffleArray(interviewQuestions);
+
+shuffleArray(writtenQuestions);
+
+/* FINAL QUESTIONS */
+
+const questions = [
+
+    interviewQuestions[0],
+
+    interviewQuestions[1],
+
+    interviewQuestions[2],
+
+    interviewQuestions[3],
+
+    "Written Test: " +
+    writtenQuestions[0]
+
+];
+
+/* START */
+
+async function startTest() {
+
+    document.getElementById(
+        "popup"
+    ).style.display = "flex";
+
+    setTimeout(() => {
+
+        document.getElementById(
+            "popup"
+        ).style.display = "none";
+
+    }, 2000);
+
+    try {
+
+        mediaStream =
+            await navigator.mediaDevices.getUserMedia({
+
+                video: true,
+                audio: true
+
+            });
+
+        document.getElementById(
+            "video"
+        ).srcObject = mediaStream;
+
+        recordedChunks = [];
+
+        mediaRecorder = new MediaRecorder(
+            mediaStream,
+            {
+                mimeType: "video/webm"
+            }
+        );
+
+        mediaRecorder.ondataavailable =
+        function(event) {
+
+            if (
+                event.data.size > 0
+            ) {
+
+                recordedChunks.push(
+                    event.data
+                );
+
+            }
+
+        };
+
+        mediaRecorder.start();
+
+    }
+
+    catch(error) {
+
+        alert(
+            "Camera permission denied"
+        );
+
+        return;
+
+    }
+
+    document.getElementById(
+        "startBtn"
+    ).style.display = "none";
+
+    document.getElementById(
+        "nextBtn"
+    ).style.display = "inline-block";
+
+    showQuestion();
+
+    if (!timerStarted) {
+
+        timerStarted = true;
+
+        startTimer();
+
+    }
+
+}
+
+/* SHOW QUESTION */
+
+function showQuestion() {
+
+    document.getElementById(
+        "questionTitle"
+    ).innerText =
+
+    "Question " +
+    (currentQuestion + 1);
+
+    document.getElementById(
+        "questionText"
+    ).innerText =
+
+    questions[currentQuestion];
+
+    /* LAST */
+
+    if (
+
+        currentQuestion ===
+        questions.length - 1
+
+    ) {
+
+        document.getElementById(
+            "writtenAnswer"
+        ).style.display = "block";
+
+        document.getElementById(
+            "nextBtn"
+        ).style.display = "none";
+
+        document.getElementById(
+            "submitBtn"
+        ).style.display = "inline-block";
+
+    }
+
+}
+
+/* NEXT */
+
+function nextQuestion() {
+
+    if (
+
+        currentQuestion <
+        questions.length - 1
+
+    ) {
+
+        currentQuestion++;
+
+        showQuestion();
+
+    }
+
+}
+
+/* SUBMIT */
+
+async function submitInterview() {
+
+    const answer =
+        document.getElementById(
+            "writtenAnswer"
+        ).value.trim();
+
+    if (answer.length < 30) {
+
+        alert(
+            "Please write minimum 30 characters."
+        );
+
+        return;
+
+    }
+
+    document.getElementById(
+        "submitBtn"
+    ).disabled = true;
+
+    document.getElementById(
+        "submitBtn"
+    ).innerText = "Submitting...";
+
+    if (
+
+        mediaRecorder
+
+        &&
+
+        mediaRecorder.state
+        !== "inactive"
+
+    ) {
+
+        mediaRecorder.stop();
+
+    }
+
+    if (mediaStream) {
+
+        mediaStream
+        .getTracks()
+        .forEach(track => track.stop());
+
+    }
+
+    setTimeout(async () => {
+
+        const videoBlob =
+            new Blob(
+
+                recordedChunks,
+
+                {
+                    type: "video/webm"
+                }
+
+            );
+
+        const formData =
+            new FormData();
+
+        formData.append(
+
+            "candidate_id",
+
+            sessionStorage.getItem(
+                "candidate_id"
+            )
+
+        );
+
+        formData.append(
+            "written_answer",
+            answer
+        );
+
+        formData.append(
+
+            "video",
+
+            videoBlob,
+
+            "interview.webm"
+
+        );
+
+        const response =
+            await fetch(
+
+            "/submit-interview",
+
+            {
+                method: "POST",
+                body: formData
+            }
+
+        );
+
+        const data =
+            await response.json();
+
+        if (
+
+            data.message ===
+            "Interview submitted successfully"
+
+        ) {
+
+            alert(
+                "Interview submitted successfully."
+            );
+
+            location.replace(
+                "candidate_thankyou.html"
+            );
+
+        }
+
+        else {
+
+            alert(data.message);
+
+        }
+
+    }, 1000);
+
+}
+
+/* TIMER */
+
+function startTimer() {
+
+    const timer =
+        document.getElementById(
+            "timer"
+        );
+
+    const countdown =
+        setInterval(() => {
+
+        const minutes =
+            Math.floor(time / 60);
+
+        const seconds =
+            time % 60;
+
+        timer.innerText =
+
+        `${minutes}:${
+            seconds < 10
+            ? "0" + seconds
+            : seconds
+        }`;
+
+        if (time <= 0) {
+
+            clearInterval(
+                countdown
+            );
+
+            alert(
+                "Interview Completed"
+            );
+
+        }
+
+        time--;
+
+    }, 1000);
+
+}
+
+</script>
+
+</body>
+</html>

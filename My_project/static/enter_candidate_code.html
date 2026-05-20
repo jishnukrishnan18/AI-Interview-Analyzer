@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Interview Verification</title>
+
+    <!-- CSS -->
+
+    <link rel="stylesheet"href="css/enter-code.css">
+
+</head>
+
+<body>
+
+<div class="code-container">
+
+    <h1>Interview Verification</h1>
+
+    <p>
+        Type the CAPTCHA code below
+        to join interview
+    </p>
+
+    <!-- CAPTCHA BOX -->
+
+    <div
+        id="captchaBox"
+        class="captcha-box">
+    </div>
+
+    <!-- FORM -->
+
+    <form onsubmit="joinInterview(event)">
+
+        <input
+            id="code"
+            type="text"
+            class="code-input"
+            placeholder="Enter CAPTCHA Code"
+            required>
+
+        <button
+            type="submit"
+            class="verify-btn">
+
+            Join Interview
+
+        </button>
+
+    </form>
+
+    <!-- RESULT -->
+
+    <p
+        id="result"
+        class="result">
+    </p>
+
+</div>
+
+<script>
+
+/* CHECK LOGIN */
+
+if (
+    sessionStorage.getItem(
+        "candidate_logged_in"
+    ) !== "true"
+) {
+
+    location.replace(
+        "candidate_login.html"
+    );
+
+}
+
+/* SHOW CAPTCHA */
+
+document.getElementById(
+    "captchaBox"
+).innerText =
+    sessionStorage.getItem(
+        "candidate_code"
+    );
+
+/* VERIFY CAPTCHA */
+
+async function joinInterview(event) {
+
+    event.preventDefault();
+
+    const formData =
+        new FormData();
+
+    formData.append(
+        "candidate_id",
+
+        sessionStorage.getItem(
+            "candidate_id"
+        )
+    );
+
+    formData.append(
+        "candidate_code",
+
+        document.getElementById(
+            "code"
+        ).value
+    );
+
+    const response =
+        await fetch(
+
+        "/verify-candidate-code",
+
+        {
+            method: "POST",
+            body: formData
+        }
+
+    );
+
+    const data =
+        await response.json();
+
+    if (
+        data.message ===
+        "Code verified"
+    ) {
+
+        sessionStorage.setItem(
+            "code_verified",
+            "true"
+        );
+
+        location.replace(
+            "interview_test.html"
+        );
+
+    } else {
+
+        document.getElementById(
+            "result"
+        ).innerText =
+            "Wrong CAPTCHA code";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,205 @@
+/* =========================
+   GLOBAL
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#000000,#1a1a1a);
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar{
+    width:100%;
+    padding:18px 50px;
+    background:#000;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid #222;
+}
+
+.logo{
+    color:white;
+    font-size:30px;
+    font-weight:bold;
+    letter-spacing:1px;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:25px;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    font-size:16px;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#888;
+}
+
+/* =========================
+   REGISTER SECTION
+========================= */
+
+.register-section{
+    width:100%;
+    min-height:90vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+/* =========================
+   REGISTER BOX
+========================= */
+
+.register-box{
+    width:450px;
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 0 25px rgba(255,255,255,0.1);
+    animation:fadeIn 0.7s ease;
+}
+
+.register-box h1{
+    text-align:center;
+    margin-bottom:30px;
+    color:#000;
+    font-size:36px;
+}
+
+/* =========================
+   FORM
+========================= */
+
+.form-group{
+    margin-bottom:20px;
+}
+
+.form-group input{
+    width:100%;
+    padding:14px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    font-size:15px;
+    outline:none;
+    transition:0.3s;
+    background:#f5f5f5;
+}
+
+.form-group input:focus{
+    border-color:#000;
+    background:white;
+}
+
+/* =========================
+   TERMS
+========================= */
+
+.terms{
+    display:flex;
+    gap:10px;
+    margin-bottom:22px;
+    color:#555;
+    font-size:13px;
+    line-height:1.5;
+}
+
+.terms input{
+    margin-top:4px;
+    cursor:pointer;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.register-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:black;
+    color:white;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.register-btn:hover{
+    background:#333;
+    transform:translateY(-2px);
+}
+
+/* =========================
+   ANIMATION
+========================= */
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media(max-width:600px){
+
+    .navbar{
+        padding:15px 20px;
+    }
+
+    .logo{
+        font-size:22px;
+    }
+
+    .nav-links{
+        gap:15px;
+    }
+
+    .nav-links a{
+        font-size:14px;
+    }
+
+    .register-box{
+        width:100%;
+        padding:30px 25px;
+    }
+
+    .register-box h1{
+        font-size:28px;
+    }
+
+    .terms{
+        font-size:12px;
+    }
+
+}

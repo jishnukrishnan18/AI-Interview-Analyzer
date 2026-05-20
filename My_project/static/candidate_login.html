@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Login</title>
+
+    <link rel="stylesheet" href="css/candidate-register.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">AI Interview</div>
+
+    <div class="nav-links">
+        <a href="home.html">Home</a>
+        <a href="#">Contact</a>
+    </div>
+</nav>
+
+<div class="register-section">
+    <div class="register-box">
+
+        <h1>Candidate Login</h1>
+
+        <form onsubmit="login(event)">
+
+            <div class="form-group">
+                <input id="email" type="email" placeholder="Email Address" required>
+            </div>
+
+            <div class="form-group">
+                <input id="password" type="password" placeholder="Password" required>
+            </div>
+
+            <button type="submit" class="register-btn">
+                Login
+            </button>
+
+            <p id="result" style="color:red; text-align:center; margin-top:15px;"></p>
+
+        </form>
+
+    </div>
+</div>
+
+<script>
+async function login(event) {
+    event.preventDefault();
+
+    const formData = new FormData();
+
+    formData.append("email", document.getElementById("email").value);
+    formData.append("password", document.getElementById("password").value);
+
+    const response = await fetch("/candidate-login", {
+        method: "POST",
+        body: formData
+    });
+
+    const data = await response.json();
+
+    if (data.message === "Login successful") {
+        sessionStorage.setItem("candidate_logged_in", "true");
+        sessionStorage.setItem("candidate_id", data.candidate_id);
+        sessionStorage.setItem("candidate_code", data.candidate_code);
+
+        location.replace("enter_candidate_code.html");
+    } else {
+        document.getElementById("result").innerText = data.message;
+    }
+}
+</script>
+
+</body>
+</html>

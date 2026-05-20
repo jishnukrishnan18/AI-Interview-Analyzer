@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Interview Analyzer</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:Arial, sans-serif;
+      background:#0f172a;
+      color:white;
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:30px;
+    }
+
+    .container{
+      width:100%;
+      max-width:1100px;
+      background:#111827;
+      border-radius:25px;
+      padding:50px;
+      box-shadow:0 10px 40px rgba(0,0,0,0.5);
+    }
+
+    .top{
+      text-align:center;
+      margin-bottom:50px;
+    }
+
+    .top h1{
+      font-size:55px;
+      margin-bottom:20px;
+      color:white;
+    }
+
+    .top p{
+      font-size:20px;
+      color:#cbd5e1;
+      line-height:1.8;
+    }
+
+    .welcome{
+      color:#60a5fa;
+      font-weight:bold;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:30px;
+      margin-top:40px;
+    }
+
+    .card{
+      background:white;
+      color:#111827;
+      border-radius:20px;
+      padding:40px;
+      text-align:center;
+      transition:0.3s;
+      cursor:pointer;
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 10px 30px rgba(255,255,255,0.1);
+    }
+
+    .icon{
+      font-size:70px;
+      margin-bottom:20px;
+    }
+
+    .card h2{
+      margin-bottom:20px;
+      font-size:30px;
+    }
+
+    .card p{
+      color:#475569;
+      line-height:1.7;
+      margin-bottom:25px;
+    }
+
+    .btn{
+      background:#111827;
+      color:white;
+      border:none;
+      padding:14px 30px;
+      border-radius:12px;
+      font-size:16px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      background:#2563eb;
+    }
+
+    .about{
+      margin-top:60px;
+      background:#1e293b;
+      padding:35px;
+      border-radius:20px;
+    }
+
+    .about h2{
+      margin-bottom:20px;
+      color:white;
+      font-size:32px;
+    }
+
+    .about p{
+      color:#cbd5e1;
+      line-height:1.9;
+      font-size:17px;
+    }
+
+    @media(max-width:900px){
+
+      .cards{
+        grid-template-columns:1fr;
+      }
+
+      .top h1{
+        font-size:38px;
+      }
+
+      .container{
+        padding:30px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="top">
+
+    <h1>
+      Welcome to AI Interview Analyzer
+    </h1>
+
+    <p>
+      <span class="welcome">
+        Smart Automated Interview Platform
+      </span>
+      <br><br>
+
+      Analyze candidate confidence, communication,
+      grammar, eye contact, sentiment and interview
+      performance using AI-powered evaluation.
+    </p>
+
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+
+      <div class="icon">
+        👨‍🎓
+      </div>
+
+      <h2>Candidate</h2>
+
+      <p>
+        Register, login, verify your interview CAPTCHA,
+        attend AI interview questions, complete written
+        test and submit your interview securely.
+      </p>
+
+      <button class="btn"
+              onclick="location.href='candidate_register.html'">
+
+        Enter Candidate Portal
+
+      </button>
+
+    </div>
+
+    <div class="card">
+
+      <div class="icon">
+        👨‍💼
+      </div>
+
+      <h2>Interviewer</h2>
+
+      <p>
+        Securely access interviewer dashboard,
+        monitor candidate performance, review videos,
+        scores, grammar analysis and final evaluation.
+      </p>
+
+      <button class="btn"
+              onclick="location.href='interviewer_login.html'">
+
+        Enter Interviewer Portal
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <div class="about">
+
+    <h2>About This Platform</h2>
+
+    <p>
+
+      AI Interview Analyzer is an automated asynchronous
+      interview platform designed to evaluate candidates
+      remotely using artificial intelligence.
+
+      <br><br>
+
+      The system records candidate interviews, analyzes
+      confidence level, communication skills, grammar,
+      speech sentiment and eye contact while providing
+      interviewers with a secure dashboard to review
+      candidate performance and interview recordings.
+
+      <br><br>
+
+      This platform supports mobile and desktop access
+      with secure candidate verification and interviewer
+      authentication.
+
+    </p>
+
+  </div>
+
+</div>
+
+</body>
+</html>

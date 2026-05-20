@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Candidate Register</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+    href="css/candidate-register.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        AI Interview
+    </div>
+
+    <div class="nav-links">
+
+        <a href="home.html">Home</a>
+        <a href="#">Contact</a>
+
+        <a href="#">
+            <i class="fa-brands fa-instagram"></i>
+        </a>
+
+        <a href="#">
+            <i class="fa-brands fa-facebook"></i>
+        </a>
+
+    </div>
+
+</nav>
+
+<!-- REGISTER SECTION -->
+
+<div class="register-section">
+
+    <div class="register-box">
+
+        <h1>Candidate Register</h1>
+
+        <form onsubmit="registerCandidate(event)">
+
+            <!-- NAME -->
+
+            <div class="form-group">
+                <input
+                    id="name"
+                    type="text"
+                    placeholder="Full Name"
+                    required>
+            </div>
+
+            <!-- EMAIL -->
+
+            <div class="form-group">
+                <input
+                    id="email"
+                    type="email"
+                    placeholder="Email Address"
+                    required>
+            </div>
+
+            <!-- PASSWORD -->
+
+            <div class="form-group">
+                <input
+                    id="password"
+                    type="password"
+                    placeholder="Password"
+                    required>
+            </div>
+
+            <!-- TERMS -->
+
+            <div class="terms">
+
+                <input type="checkbox" required>
+
+                <label>
+                    I agree to the Terms & Conditions and Privacy Policy.
+                    My interview data including video, audio,
+                    speech analysis, confidence score,
+                    and performance analytics may be securely
+                    processed for recruitment and evaluation
+                    purposes only.
+                </label>
+
+            </div>
+
+            <!-- BUTTON -->
+
+            <button
+                type="submit"
+                class="register-btn">
+
+                Register
+
+            </button>
+
+            <!-- RESULT -->
+
+            <p id="result"
+            style="
+            color:red;
+            text-align:center;
+            margin-top:15px;
+            font-weight:bold;
+            ">
+            </p>
+            <p class="login-link">
+    Already have an account?
+
+    <a href="candidate_login.html">
+        Login
+    </a>
+</p>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- SCRIPT -->
+
+<script>
+
+async function registerCandidate(event) {
+
+    event.preventDefault();
+
+    const formData = new FormData();
+
+    formData.append(
+        "name",
+        document.getElementById("name").value
+    );
+
+    formData.append(
+        "email",
+        document.getElementById("email").value
+    );
+
+    formData.append(
+        "password",
+        document.getElementById("password").value
+    );
+
+    const response = await fetch(
+        "/candidate-register",
+        {
+            method: "POST",
+            body: formData
+        }
+    );
+
+    const data = await response.json();
+
+    document.getElementById("result").innerText =
+        data.message;
+
+    /* SUCCESS REDIRECT */
+
+    if (
+        data.message === "Registered successfully"
+    ) {
+
+        setTimeout(() => {
+
+            location.replace(
+                "candidate_login.html"
+            );
+
+        }, 1000);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

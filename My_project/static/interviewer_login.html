@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interviewer Login</title>
+
+    <link rel="stylesheet" href="css/interviewer-login.css">
+</head>
+
+<body>
+
+<nav class="topbar">
+    <div class="brand">AI Interview</div>
+    <a href="home.html" class="home-link">Home</a>
+</nav>
+
+<div class="login-wrapper">
+
+    <div class="info-panel">
+        <h1>Interviewer Access</h1>
+        <p>
+            This area is restricted to authorized interviewers only.
+            Use your registered email, password, and admin secret code
+            to access the candidate evaluation dashboard.
+        </p>
+
+        <div class="warning-box">
+            ⚠ Unauthorized access is strictly prohibited.
+            All login attempts may be monitored for security.
+        </div>
+    </div>
+
+    <div class="login-card">
+
+        <h2>Secure Login</h2>
+        <p class="subtitle">Enter your interviewer credentials</p>
+
+        <input
+            id="email"
+            type="email"
+            placeholder="Interviewer Email"
+            autocomplete="off">
+
+        <input
+            id="password"
+            type="password"
+            placeholder="Password"
+            autocomplete="new-password">
+
+        <input
+            id="adminSecret"
+            type="password"
+            placeholder="Admin Secret Code"
+            autocomplete="new-password">
+
+        <button onclick="interviewerLogin()">
+            Login
+        </button>
+
+        <p id="result"></p>
+
+    </div>
+
+</div>
+
+<script>
+async function interviewerLogin() {
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
+    const adminSecret = document.getElementById("adminSecret").value.trim();
+
+    if (!email || !password || !adminSecret) {
+        showMessage("Please fill all fields.", "warning");
+        return;
+    }
+
+    const formData = new FormData();
+
+    formData.append("email", email);
+    formData.append("password", password);
+    formData.append("admin_secret", adminSecret);
+
+    const response = await fetch("/interviewer-login", {
+        method: "POST",
+        body: formData
+    });
+
+    const data = await response.json();
+
+    if (data.message === "Interviewer login successful") {
+        sessionStorage.setItem("interviewer_login", "true");
+
+        showMessage("Login successful. Redirecting...", "success");
+
+        setTimeout(() => {
+            location.replace("dashboard.html");
+        }, 800);
+
+    } else {
+        showMessage("Access denied. Invalid credentials or secret code.", "error");
+    }
+}
+
+function showMessage(message, type) {
+    const result = document.getElementById("result");
+
+    result.innerText = message;
+    result.className = type;
+}
+</script>
+
+</body>
+</html>

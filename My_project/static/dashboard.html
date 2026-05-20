@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>
+        Interviewer Dashboard
+    </title>
+
+    <link rel="stylesheet"
+    href="css/dashboard.css">
+
+</head>
+
+<body>
+
+<nav class="topbar">
+
+    <div class="brand">
+        AI Interview Dashboard
+    </div>
+
+    <button
+        onclick="logout()"
+        class="logout-btn">
+
+        Logout
+
+    </button>
+
+</nav>
+
+<div class="dashboard-wrapper">
+
+    <div class="dashboard-header">
+
+        <div>
+
+            <h1>
+                Interview Dashboard
+            </h1>
+
+            <p>
+                View candidate interview
+                performance and AI scores.
+            </p>
+
+        </div>
+
+        <div class="actions">
+
+            <button
+                onclick="loadDashboard()"
+                class="load-btn">
+
+                Load Dashboard
+
+            </button>
+
+            <button
+                onclick="deleteSelected()"
+                class="delete-btn">
+
+                Delete Selected
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="table-box">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Select</th>
+
+                    <th>Name</th>
+
+                    <th>Email</th>
+
+                    <th>Code</th>
+
+                    <th>Video</th>
+
+                    <th>Written Answer</th>
+
+                    <th>Confidence</th>
+
+                    <th>Sentiment</th>
+
+                    <th>Eye Contact</th>
+
+                    <th>English</th>
+
+                    <th>Final</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="data"></tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script>
+
+if (
+
+    sessionStorage.getItem(
+        "interviewer_login"
+    ) !== "true"
+
+) {
+
+    location.replace(
+        "interviewer_login.html"
+    );
+
+}
+
+/* LOAD */
+
+async function loadDashboard() {
+
+    const response =
+        await fetch(
+            "/dashboard-data"
+        );
+
+    const result =
+        await response.json();
+
+    let rows = "";
+
+    result.candidates.forEach(c => {
+
+        let videoHTML =
+            "No video";
+
+        if (c[3]) {
+
+            videoHTML = `
+
+            <video
+                width="250"
+                controls>
+
+                <source
+                    src="/video/${c[3]}"
+                    type="video/webm">
+
+            </video>
+
+            `;
+
+        }
+
+        rows += `
+
+        <tr>
+
+            <td>
+
+                <input
+                    type="checkbox"
+                    class="selectCandidate"
+                    value="${c[1]}">
+
+            </td>
+
+            <td>${c[0]}</td>
+
+            <td>${c[1]}</td>
+
+            <td>${c[2]}</td>
+
+            <td>${videoHTML}</td>
+
+            <td>${c[4]}</td>
+
+            <td>${c[5]}</td>
+
+            <td>${c[6]}</td>
+
+            <td>${c[7]}</td>
+
+            <td>${c[8]}</td>
+
+            <td>${c[9]}</td>
+
+        </tr>
+
+        `;
+
+    });
+
+    document.getElementById(
+        "data"
+    ).innerHTML = rows;
+
+}
+
+/* DELETE */
+
+async function deleteSelected() {
+
+    const selected =
+        document.querySelectorAll(
+            ".selectCandidate:checked"
+        );
+
+    if (selected.length === 0) {
+
+        alert(
+            "Select candidates first."
+        );
+
+        return;
+
+    }
+
+    if (
+
+        !confirm(
+            "Delete selected candidates?"
+        )
+
+    ) {
+
+        return;
+
+    }
+
+    for (
+
+        let checkbox
+        of selected
+
+    ) {
+
+        const formData =
+            new FormData();
+
+        formData.append(
+            "email",
+            checkbox.value
+        );
+
+        await fetch(
+
+            "/delete-candidate",
+
+            {
+                method: "POST",
+                body: formData
+            }
+
+        );
+
+    }
+
+    alert(
+        "Candidates deleted."
+    );
+
+    loadDashboard();
+
+}
+
+/* LOGOUT */
+
+function logout() {
+
+    sessionStorage.clear();
+
+    location.replace(
+        "interviewer_login.html"
+    );
+
+}
+
+/* AUTO LOAD */
+
+loadDashboard();
+
+</script>
+
+</body>
+</html>
